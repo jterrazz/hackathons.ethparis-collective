@@ -12,7 +12,8 @@
     "cors": "^2.8.6",
     "express": "^4.22.3",
     "helmet": "^9.0.0",
-    "web3": "^1.10.4"
+    "web3": "^1.10.4",
+    "decode-uri-component": "file:./compat/decode-uri"
   },
   "author": "",
   "license": "ISC",
@@ -30,7 +31,8 @@
     "**/request/qs": "6.17.2",
     "**/swarm-js/tar": "8.2.3",
     "elliptic": "6.6.1",
-    "ethereumjs-abi": "0.6.8"
+    "ethereumjs-abi": "0.6.8",
+    "**/decode-uri-component": "file:./compat/decode-uri"
   },
   "overrides": {
     "ethereumjs-abi": "0.6.8",
@@ -50,7 +52,8 @@
     "elliptic": "6.6.1",
     "eth-lib": {
       "ws": "7.5.16"
-    }
+    },
+    "decode-uri-component": "$decode-uri-component"
   },
   "engines": {
     "node": ">=24"

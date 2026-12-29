@@ -1,0 +1,8 @@
+{
+  "name": "@local/decode-uri",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "decode-uri-component-esm": "npm:decode-uri-component@0.5.1"
+  }
+}
