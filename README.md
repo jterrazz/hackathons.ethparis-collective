@@ -1,5 +1,35 @@
 # ethparis-collective
 
+## Run the local checks
+
+Use Node.js 24 and npm 11 in an isolated checkout. The 2019 wallet providers
+and networks are obsolete. The Truffle and Web3 trees still have advisories.
+Keep real accounts, private keys and funds out of this demo.
+
+Use separate checkouts for npm and Yarn Classic. Even `npm ci` with
+npm 11.21.3 rewrites the Yarn locks. For a Yarn install, start from the
+tracked locks and run `yarn install --frozen-lockfile --ignore-scripts`
+in both this directory and `relayer`.
+
+Truffle uses the unbundled Ganache Core from the Ganache 7.9.2 release.
+This lets both package managers update its transitive dependencies.
+
+```bash
+npm ci --ignore-scripts
+npm --prefix relayer ci --ignore-scripts
+npx playwright install chromium --only-shell
+npm run lint
+npm --prefix relayer test
+npm test
+```
+
+The browser build compiles the contracts with the locked Solidity 0.5.2
+compiler and a separate configuration that loads no network providers.
+Playwright renders the footer and navigates the built app with external
+requests blocked. A compatibility test checks project identifiers against
+the original client. The relayer check parses the source without starting it.
+Contract transactions and deployment are outside these tests.
+
 ## Inspiration
 
 The crypto ecosystem is famous for innovative crowdfunding mechanisms like ICOs and newer alternatives like GitCoin Grants. However, funding decisions are done on an individual level: this means that most of the times the community disperses its resources into many little trickles.

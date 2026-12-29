@@ -23,7 +23,6 @@ export default {
                 web3Error: error.error
               },
               callback: (state) => {
-                /* eslint-disable-next-line */
                 reject({ state, error })
               }
             })
@@ -71,7 +70,6 @@ export default {
       commit(MUTATION_TYPES.LOGIN, {
         userObject: payload.userObject,
         callback: (status) => {
-          /* eslint-disable-next-line */
           status ? resolve() : reject()
         }
       })

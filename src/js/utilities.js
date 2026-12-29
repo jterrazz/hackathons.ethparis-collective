@@ -2,7 +2,8 @@ import { chunkArray } from '../util/ArrayManager'
 import ethereumBlockies from 'ethereum-blockies'
 import { avatarCanvasElement } from '../util/DOMManipulator'
 import { IDENTICON_COLORS } from '../util/constants'
-import soliditySha3 from 'solidity-sha3'
+import Hex from 'crypto-js/enc-hex'
+import SHA3 from 'crypto-js/sha3'
 
 export function getObjectFromResponse (state, result, entitiesCount, keys, fieldTypes) {
   // types: 1 => boolean, 2 => uint8, 3 => uint, 4 => address, 5 => bytes32, 7 => string
@@ -27,10 +28,10 @@ export function getObjectFromResponse (state, result, entitiesCount, keys, field
         itemValue = entitiesIntsArrays[i] ? entitiesIntsArrays[i][intValuesIndex].toNumber() : 0
         intValuesIndex += 1
       } else if (fieldTypes[index] === 4) {
-        itemValue = entitiesIntsArrays[i] ? state.web3.instance().toHex(entitiesIntsArrays[i][intValuesIndex].toString()) : '0x0'
+        itemValue = entitiesIntsArrays[i] ? state.web3.instance().utils.toHex(entitiesIntsArrays[i][intValuesIndex].toString()) : '0x0'
         intValuesIndex += 1
       } else if (fieldTypes[index] === 5) {
-        itemValue = entitiesIntsArrays[i] ? state.web3.instance().toUtf8(state.web3.instance().toHex(entitiesIntsArrays[i][intValuesIndex].toString())).slice(1) : ''
+        itemValue = entitiesIntsArrays[i] ? state.web3.instance().utils.hexToUtf8(state.web3.instance().utils.toHex(entitiesIntsArrays[i][intValuesIndex].toString())).slice(1) : ''
         intValuesIndex += 1
       } else {
         itemValue = entitiesStringsArrays[i] ? entitiesStringsArrays[i][stringValuesIndex].slice(2) : ''
@@ -48,11 +49,11 @@ export function getObjectFromResponse (state, result, entitiesCount, keys, field
 }
 
 export function getSlicedAddressString (state, addressString) {
-  return state.web3.instance().toHex(addressString).slice(2)
+  return state.web3.instance().utils.toHex(addressString).slice(2)
 }
 
 export function getLeftPaddedNumber (state, numberValue, dataTypeIndex = 1) {
-  const hexNumber = state.web3.instance().toHex(numberValue)
+  const hexNumber = state.web3.instance().utils.toHex(numberValue)
   const rightNumber = getSlicedAddressString(state, hexNumber)
   const paddings = [2, 64] // 2 => uint8, 64 => uint256
   const numberOfDigits = rightNumber.toString().length
@@ -68,7 +69,10 @@ export function getLeftPaddedNumber (state, numberValue, dataTypeIndex = 1) {
 }
 
 export function getSoliditySha3ForId (state, key, ...otherParams) {
-  return soliditySha3(`${state.web3.instance().toHex(key)}${otherParams.join('')}`)
+  // Keep the 2019 project identifiers, including keys with an odd number of hex digits.
+  const keyHex = state.web3.instance().utils.toHex(key)
+  const bytes = Hex.parse(keyHex.slice(2) + otherParams.join(''))
+  return '0x' + SHA3(bytes, { outputLength: 256 }).toString()
 }
 
 export function getHash (stringValue = '') {

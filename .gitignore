@@ -3,3 +3,5 @@ app/src/contracts
 .DS_Store
 dist/
 build/contracts/
+test-results/
+playwright-report/

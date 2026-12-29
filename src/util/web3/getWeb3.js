@@ -20,7 +20,6 @@ let getWeb3 = new Promise(function (resolve, reject) {
           console.error('Unable to check if connected: ' + error)
         })
     } else {
-      /* eslint-disable-next-line */
       reject({
         result: null,
         err: 'Unable to connect to Web3'
@@ -34,7 +33,6 @@ let getWeb3 = new Promise(function (resolve, reject) {
         if (err) {
           result = Object.assign({}, result)
 
-          /* eslint-disable-next-line */
           reject({
             result,
             err
@@ -54,7 +52,6 @@ let getWeb3 = new Promise(function (resolve, reject) {
         if (err) {
           result = Object.assign({}, networkIdResult)
 
-          /* eslint-disable-next-line */
           reject({
             result,
             err
