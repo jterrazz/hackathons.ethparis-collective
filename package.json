@@ -134,7 +134,14 @@
     "ethereumjs-abi": "0.6.8",
     "ganache": "npm:@ganache/core@0.10.2",
     "**/decode-uri-component": "file:./compat/decode-uri",
-    "**/domutils": "file:./compat/dom"
+    "**/domutils": "file:./compat/dom",
+    "**/@graphql-tools/delegate": "12.3.6",
+    "**/@graphql-tools/schema": "10.1.5",
+    "**/@graphql-tools/mock": "9.1.18",
+    "**/@truffle/db/pouchdb": "9.0.0",
+    "**/@truffle/db/pouchdb-find": "9.0.0",
+    "**/@truffle/db/pouchdb-adapter-memory": "9.0.0",
+    "**/pouchdb/level": "7.0.1"
   },
   "overrides": {
     "ethereumjs-abi": "0.6.8",
@@ -205,6 +212,17 @@
       "postcss": "8.5.35"
     },
     "decode-uri-component": "$decode-uri-component",
-    "domutils": "$domutils"
+    "domutils": "$domutils",
+    "@graphql-tools/delegate": "12.3.6",
+    "@graphql-tools/schema": "10.1.5",
+    "@graphql-tools/mock": "9.1.18",
+    "@truffle/db": {
+      "pouchdb": {
+        ".": "9.0.0",
+        "level": "7.0.1"
+      },
+      "pouchdb-find": "9.0.0",
+      "pouchdb-adapter-memory": "9.0.0"
+    }
   }
 }
