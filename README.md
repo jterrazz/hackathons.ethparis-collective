@@ -22,6 +22,13 @@ The `compat/dom` adapter keeps the older selectors working with
 from domhandler and uses the native array search for `findOneChild`.
 Remove the adapter when the selectors support domutils 4 directly.
 
+The Truffle database uses GraphQL 15. Its schema, delegation and mock
+packages move together so they can use [GraphQL Tools utilities 12.1](https://github.com/advisories/GHSA-7mx3-vvmw-hjmv).
+PouchDB 9 uses Level 7 here so the native LevelDOWN driver loads on Apple
+silicon with install scripts disabled. Keep this demo offline. The old
+[server package](https://github.com/advisories/GHSA-mp6q-xf9x-fwf7) has no
+patched release compatible with Truffle.
+
 Truffle uses the unbundled Ganache Core from the Ganache 7.9.2 release.
 This lets both package managers update its transitive dependencies.
 
