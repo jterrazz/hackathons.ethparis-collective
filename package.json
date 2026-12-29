@@ -129,8 +129,6 @@
     "**/parse5-htmlparser2-tree-adapter/parse5": "8.1.1",
     "**/parse5-parser-stream/parse5": "8.1.1",
     "**/pocket-js-core/axios": "0.36.0",
-    "**/request/form-data": "2.5.7",
-    "**/request/qs": "6.17.2",
     "**/solc/tmp": "0.2.7",
     "**/swarm-js/tar": "8.2.3",
     "elliptic": "6.6.1",
@@ -145,14 +143,14 @@
     "**/@truffle/db/pouchdb-adapter-memory": "9.0.0",
     "**/pouchdb/level": "7.0.1",
     "**/graphql": "file:./compat/execute",
-    "**/apollo-server": "file:./compat/apollo"
+    "**/apollo-server": "file:./compat/apollo",
+    "**/request": "npm:@cypress/request@4.0.1",
+    "**/css-what": "8.1.0",
+    "**/yargs/yargs-parser": "22.0.1"
   },
   "overrides": {
     "ethereumjs-abi": "0.6.8",
-    "request": {
-      "form-data": "2.5.7",
-      "qs": "6.17.2"
-    },
+    "request": "npm:@cypress/request@4.0.1",
     "swarm-js": {
       "tar": "8.2.3"
     },
@@ -228,6 +226,10 @@
       "pouchdb-adapter-memory": "9.0.0"
     },
     "apollo-server": "$apollo-server",
-    "graphql": "$graphql"
+    "graphql": "$graphql",
+    "css-what": "8.1.0",
+    "yargs": {
+      "yargs-parser": "22.0.1"
+    }
   }
 }

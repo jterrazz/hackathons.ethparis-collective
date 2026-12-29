@@ -27,19 +27,15 @@
     "**/eth-lib/ws": "7.5.16",
     "**/ethjs-unit/bn.js": "4.12.5",
     "**/number-to-bn/bn.js": "4.12.5",
-    "**/request/form-data": "2.5.7",
-    "**/request/qs": "6.17.2",
     "**/swarm-js/tar": "8.2.3",
     "elliptic": "6.6.1",
     "ethereumjs-abi": "0.6.8",
-    "**/decode-uri-component": "file:./compat/decode-uri"
+    "**/decode-uri-component": "file:./compat/decode-uri",
+    "**/request": "npm:@cypress/request@4.0.1"
   },
   "overrides": {
     "ethereumjs-abi": "0.6.8",
-    "request": {
-      "form-data": "2.5.7",
-      "qs": "6.17.2"
-    },
+    "request": "npm:@cypress/request@4.0.1",
     "swarm-js": {
       "tar": "8.2.3"
     },
