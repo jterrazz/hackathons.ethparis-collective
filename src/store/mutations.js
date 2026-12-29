@@ -95,7 +95,7 @@ export default {
     const result = payload.result
 
     const web3Copy = state.web3
-    web3Copy.instance = () => result.web3
+    web3Copy.instance = result.web3 ? () => result.web3 : null
     web3Copy.address = result.address ? result.address.toString() : web3Copy.address
     web3Copy.coinbase = result.coinbase ? result.coinbase.toString() : web3Copy.coinbase
     web3Copy.networkId = result.networkId ? result.networkId.toString() : web3Copy.networkId

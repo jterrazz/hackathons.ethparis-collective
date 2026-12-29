@@ -11,23 +11,23 @@
       <input type="number" name="" v-model="buyAmount" id="mainInput">
     </div>
 
-    <div class="projects-container pb-4 pl-4 pt-4 m-4 d-flex flex-column align-items-stretch"  style="overflow: hidden;">
+    <div class="projects-container pb-4 ps-4 pt-4 m-4 d-flex flex-column align-items-stretch"  style="overflow: hidden;">
       <h4 class="mb-4">2. Choose the projects</h4>
       <div v-for="subject in categories" class="mb-4" style="overflow: hidden;">
         <div class="d-flex align-items-baseline">
-          <h4 class="mb-4 mr-3">#{{ subject.title }}</h4>
+          <h4 class="mb-4 me-3">#{{ subject.title }}</h4>
           <vac :end-time="subject.endDate">
-            <span
-              slot="process"
-              slot-scope="{ timeObj }">{{ `ends in ${ timeObj.d } days, ${timeObj.m} minutes ${timeObj.s} seconds` }}</span>
-            <span slot="finish">Ended !</span>
+            <template #process="{ timeObj }">
+              <span>{{ `ends in ${ timeObj.d } days, ${timeObj.m} minutes ${timeObj.s} seconds` }}</span>
+            </template>
+            <template #finish><span>Ended !</span></template>
           </vac>
         </div>
 
 
-        <div v-for="project in projects" v-if="project.field == subject.id" :key="project" class="project p-4 mx-2">
+        <div v-for="project in projects.filter(item => item.field == subject.id)" :key="project" class="project p-4 mx-2">
           <img :src="project.logoImage || 'https://99designs-start-attachments.imgix.net/alchemy-pictures/2016%2F02%2F22%2F04%2F24%2F31%2Fb7bd820a-ecc0-4170-8f4e-3db2e73b0f4a%2F550250_artsigma.png?auto=format&ch=Width%2CDPR&w=250&h=250'" alt="" width="50px" height="50px" class="project__image">
-          <h5 class="mt-3 font-weight-bold mb-0">{{ project.title || 'Amazing project' }}</h5>
+          <h5 class="mt-3 fw-bold mb-0">{{ project.title || 'Amazing project' }}</h5>
           <p class="text-clear">{{project.externalLink || 'https://mywebsite.com' }}</p>
           <p>{{ project.description || 'An amazing description'}}</p>
 
@@ -39,7 +39,7 @@
         </div>
 
         <div v-if="!projects.filter(el => el.field == subject.id).length">
-          <div class="no-project py-4 text-center mr-4">No projects yet</div>
+          <div class="no-project py-4 text-center me-4">No projects yet</div>
         </div>
 
       </div>
@@ -48,6 +48,7 @@
 </template>
 
 <script>
+import { toast } from 'vue3-toastify'
 const musicImage = require('@/assets/music-player.svg')
 const startUpImage = require('@/assets/start-up.svg')
 const cameraImage = require('@/assets/video-camera.svg')
@@ -92,11 +93,11 @@ export default {
             console.log(address);
             console.log(this.buyAmount);
             fundingContract.methods.fundByAddress(address, this.buyAmount * 100000000000000).send({ from: accounts[0] }).then(ret => {
-              this.$toasted.show('Sent', {type: 'success', position: 'bottom-center'})
+              toast.success('Sent', { autoClose: false, position: 'bottom-center' })
               this.getProjects()
             }).catch(err => {
               console.log(err);
-              this.$toasted.show('Error', {type: 'error', position: 'bottom-center'})
+              toast.error('Error', { autoClose: false, position: 'bottom-center' })
             })
           })
         })

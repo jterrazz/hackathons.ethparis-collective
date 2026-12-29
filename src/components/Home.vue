@@ -5,12 +5,12 @@
       :current-view="currentView"
     /> -->
 
-    <div class="projects-container pb-4 pl-4 pt-4 m-4 d-flex flex-column align-items-stretch">
+    <div class="projects-container pb-4 ps-4 pt-4 m-4 d-flex flex-column align-items-stretch">
       <h2 class="mb-4">Dashboard</h2>
 
       <h4 class="mb-4">My funded projects</h4>
       <div class="d-flex">
-        <div v-for="project in projects" :key="project" class="project p-4 mr-4">
+        <div v-for="project in projects" :key="project" class="project p-4 me-4">
           <img
             :src="
               project.logoImage ||
@@ -21,7 +21,7 @@
             height="50px"
             class="project__image"
           />
-          <h5 class="mt-3 font-weight-bold mb-0">{{ project.title || 'Amazing project' }}</h5>
+          <h5 class="mt-3 fw-bold mb-0">{{ project.title || 'Amazing project' }}</h5>
           <p class="text-clear">{{ project.externalLink || 'https://mywebsite.com' }}</p>
           <p>{{ project.description || 'An amazing description' }}</p>
 
@@ -38,7 +38,7 @@
       <h4 class="mb-3">Join the economy</h4>
       <p>Balance: {{ tokensAmount / 100000000000000 }} CVT</p>
 
-      <div class="d-flex pr-5 justify-content-between align-items-center home-buying">
+      <div class="d-flex pe-5 justify-content-between align-items-center home-buying">
         <div class="">
           <h4>Suscribe with advantages</h4>
           <input class="mb-4" type="text" name="" v-model="subscribeAmountInput" /><br />

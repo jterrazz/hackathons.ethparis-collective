@@ -20,27 +20,25 @@
     "test:truffle-db": "node --test compat/truffle.test.cjs"
   },
   "dependencies": {
+    "@popperjs/core": "^2.11.8",
     "@portis/web3": "^4.0.7",
     "axios": "^1.23.0",
-    "bootstrap": "^4.6.2",
-    "bootstrap-vue": "^2.23.1",
+    "bootstrap": "^5.3.9",
     "crypto-js": "4.2.0",
     "ethereum-blockies": "^0.1.1",
     "gravatar-api": "^1.5.0",
-    "jquery": "^3.7.1",
     "openzeppelin-solidity": "^2.5.1",
-    "popper.js": "^1.16.1",
     "truffle-contract": "npm:@truffle/contract@^4.6.31",
     "truffle-privatekey-provider": "^1.5.0",
-    "vue": "^2.7.16",
-    "vue-awesome-countdown": "^1.1.4",
-    "vue-router": "^3.6.5",
-    "vue-toasted": "^1.1.28",
-    "vuex": "^3.6.2",
+    "vue": "^3.5.48",
+    "vue-awesome-countdown": "^2.0.2",
+    "vue-router": "^5.7.7",
+    "vuex": "^4.1.0",
     "vuex-persist": "^3.1.3",
     "web3": "^1.10.4",
     "decode-uri-component": "file:./compat/decode-uri",
-    "domutils": "file:./compat/dom"
+    "domutils": "file:./compat/dom",
+    "vue3-toastify": "^0.2.9"
   },
   "devDependencies": {
     "@playwright/test": "^1.66.1",
@@ -60,15 +58,15 @@
     "solc": "0.5.2",
     "truffle": "^5.11.5",
     "vue-eslint-parser": "^10.5.1",
-    "vue-loader": "^15.11.1",
+    "vue-loader": "^17.4.2",
     "vue-style-loader": "^4.1.3",
-    "vue-template-compiler": "^2.7.16",
     "webpack": "^5.114.5",
     "webpack-bundle-analyzer": "^5.4.3",
     "webpack-cli": "^8.0.0",
     "webpack-dev-server": "^6.4.1",
     "apollo-server": "file:./compat/apollo",
-    "graphql": "file:./compat/execute"
+    "graphql": "file:./compat/execute",
+    "@vue/compiler-sfc": "^3.5.48"
   },
   "engines": {
     "node": ">=24"
@@ -114,7 +112,6 @@
     "**/@ganache/secp256k1/secp256k1": "4.0.5",
     "**/@truffle/dashboard-message-bus-client/axios": "1.23.0",
     "**/@trufflesuite/uws-js-unofficial/ws": "8.23.4",
-    "**/@vue/component-compiler-utils/postcss": "8.5.35",
     "**/cheerio/parse5": "8.1.1",
     "**/eth-lib/ws": "7.5.16",
     "**/ethjs-unit/bn.js": "4.12.5",
@@ -146,7 +143,8 @@
     "**/apollo-server": "file:./compat/apollo",
     "**/request": "npm:@cypress/request@4.0.1",
     "**/css-what": "8.1.0",
-    "**/yargs/yargs-parser": "22.0.1"
+    "**/yargs/yargs-parser": "22.0.1",
+    "**/uuid": "14.0.3"
   },
   "overrides": {
     "ethereumjs-abi": "0.6.8",
@@ -210,9 +208,6 @@
     "parse5-parser-stream": {
       "parse5": "8.1.1"
     },
-    "@vue/component-compiler-utils": {
-      "postcss": "8.5.35"
-    },
     "decode-uri-component": "$decode-uri-component",
     "domutils": "$domutils",
     "@graphql-tools/delegate": "12.3.6",
@@ -230,6 +225,7 @@
     "css-what": "8.1.0",
     "yargs": {
       "yargs-parser": "22.0.1"
-    }
+    },
+    "uuid": "14.0.3"
   }
 }

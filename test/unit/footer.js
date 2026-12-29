@@ -1,4 +1,4 @@
-import Vue from 'vue'
+import { createApp } from 'vue'
 import Footer from '../../src/components/layout/FooterTemplate.vue'
 
-new Vue({ render: create => create(Footer) }).$mount('#mount')
+createApp(Footer).mount('#mount')

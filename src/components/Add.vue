@@ -11,11 +11,10 @@
           <h4 class="text-center mt-4">{{ category.title }}</h4>
           <p class="text-center mt-4">Funding closes in <br/></p>
           <vac :end-time="category.endDate">
-            <p
-              class="text-center"
-              slot="process"
-              slot-scope="{ timeObj }">{{ `${ timeObj.d }days, ${timeObj.m}:${timeObj.s}` }}</p>
-            <p slot="finish">Ended !</p>
+            <template #process="{ timeObj }">
+              <p class="text-center">{{ `${ timeObj.d }days, ${timeObj.m}:${timeObj.s}` }}</p>
+            </template>
+            <template #finish><p>Ended !</p></template>
           </vac>
         </div>
       </div>
@@ -35,6 +34,7 @@
 </template>
 
 <script>
+import { toast } from 'vue3-toastify'
 import { mapState } from "vuex"
 import contract from 'truffle-contract'
 import FundingToken from '@/../build/contracts/FundingToken.json'
@@ -76,10 +76,10 @@ export default {
         const fundingContract = new web3.eth.Contract(FundingToken.abi, FundingToken.address)
         web3.eth.getAccounts().then(accounts => {
           fundingContract.methods.newProject(this.newForm.minAmount * 100000000000000, this.selectedCategory).send({ from: accounts[0] }).then(ret => {
-            this.$toasted.show('Sent', {type: 'success', position: 'bottom-center'})
+            toast.success('Sent', { autoClose: false, position: 'bottom-center' })
           }).catch(err => {
             console.log(err);
-            this.$toasted.show('Error', {type: 'error', position: 'bottom-center'})
+            toast.error('Error', { autoClose: false, position: 'bottom-center' })
           })
         })
       }

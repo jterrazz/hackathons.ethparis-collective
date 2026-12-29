@@ -1,4 +1,5 @@
 const path = require('node:path')
+const { DefinePlugin } = require('webpack')
 const { VueLoaderPlugin } = require('vue-loader')
 const CopyPlugin = require('copy-webpack-plugin')
 const HtmlPlugin = require('html-webpack-plugin')
@@ -14,6 +15,11 @@ module.exports = (_, { mode }) => {
   ]
   const plugins = [
     new VueLoaderPlugin(),
+    new DefinePlugin({
+      __VUE_OPTIONS_API__: true,
+      __VUE_PROD_DEVTOOLS__: false,
+      __VUE_PROD_HYDRATION_MISMATCH_DETAILS__: false
+    }),
     new NodePolyfillPlugin(),
     new HtmlPlugin({ template: './index.html' }),
     new CopyPlugin({ patterns: [{ from: 'static', to: 'static', noErrorOnMissing: true }] })
@@ -37,14 +43,15 @@ module.exports = (_, { mode }) => {
     resolve: {
       extensions: ['.js', '.vue', '.json'],
       alias: {
-        'vue$': 'vue/dist/vue.esm.js',
         '@': path.resolve(__dirname, '../src'),
         'truffle-contract$': require.resolve('truffle-contract/browser-dist/truffle-contract.min.js')
       }
     },
     module: {
       rules: [
-        { test: /\.vue$/, use: [path.resolve(__dirname, 'vue-style-imports.js'), 'vue-loader'] },
+        // The Buffer polyfill injected into this ESM file points to a directory.
+        { test: /[\\/]@vue[\\/]devtools-shared[\\/]dist[\\/]index\.js$/, resolve: { fullySpecified: false } },
+        { test: /\.vue$/, use: 'vue-loader' },
         { test: /\.css$/, use: css },
         { test: /\.s[ac]ss$/, use: [...css, 'sass-loader'] },
         { test: /\.(png|jpe?g|gif|svg|mp4|webm|ogg|mp3|wav|flac|aac|woff2?|eot|ttf|otf)$/i, type: 'asset' }
