@@ -109,6 +109,7 @@
     "**/@ganache/secp256k1/secp256k1": "4.0.5",
     "**/@truffle/dashboard-message-bus-client/axios": "1.23.0",
     "**/@trufflesuite/uws-js-unofficial/ws": "8.23.4",
+    "**/@vue/component-compiler-utils/postcss": "8.5.35",
     "**/cheerio/parse5": "8.1.1",
     "**/eth-lib/ws": "7.5.16",
     "**/ethjs-unit/bn.js": "4.12.5",
@@ -195,6 +196,9 @@
     },
     "parse5-parser-stream": {
       "parse5": "8.1.1"
+    },
+    "@vue/component-compiler-utils": {
+      "postcss": "8.5.35"
     }
   }
 }
