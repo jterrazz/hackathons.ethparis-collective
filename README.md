@@ -22,6 +22,11 @@ The `compat/dom` adapter keeps the older selectors working with
 from domhandler and uses the native array search for `findOneChild`.
 Remove the adapter when the selectors support domutils 4 directly.
 
+The HTTP clients use the [Cypress fork of request](https://github.com/cypress-io/request)
+under the original module name. Both package managers resolve the same fork
+and CSS selector parser. Keep the two sets of overrides in sync when changing
+the app or the relayer.
+
 Truffle DB uses two local adapters for [Apollo Server 6](https://www.apollographql.com/docs/apollo-server/migration)
 and GraphQL 17. [The executor](compat/execute/index.js) maps Truffle's positional
 arguments to a single options object. [The server](compat/apollo/index.js) passes the
