@@ -1,0 +1,11 @@
+{
+  "name": "@local/truffle-server",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "@apollo/server": "6.0.1"
+  },
+  "peerDependencies": {
+    "graphql": "^17.1.0"
+  }
+}

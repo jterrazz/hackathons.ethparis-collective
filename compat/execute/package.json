@@ -1,0 +1,13 @@
+{
+  "name": "@local/truffle-graphql",
+  "version": "17.2.0+truffle.1",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./index.js",
+    "./language/printer": "./index.js"
+  },
+  "dependencies": {
+    "graphql-runtime": "npm:graphql@17.2.0"
+  }
+}
