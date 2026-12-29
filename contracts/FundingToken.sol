@@ -43,6 +43,7 @@ contract FundingToken is ContinuousToken {
     mapping (address => address[]) public fundedProjects;
     address[] public projectList;
     address[] public winnerList;
+    uint256[3] public rankingPrizePerThousand;
 
 
     constructor(uint256 _reserveRatio, uint256 _timeframe) ContinuousToken(_reserveRatio) public {
@@ -88,7 +89,7 @@ contract FundingToken is ContinuousToken {
         internal onlyOwner
         returns(bool res)
     {
-        burn(_amount)
+        burn(_amount);
         return true;
     }
 
@@ -284,7 +285,7 @@ contract FundingToken is ContinuousToken {
     {
         Project memory p = projects[addr];
         //check if the project reached the minFunding
-        if (p.funds >= p.minFunds) {
+        if (p.funds >= p.minFunding) {
             if (winnerList.length < winnerListSize) {
 
                 winnerList.push(addr);

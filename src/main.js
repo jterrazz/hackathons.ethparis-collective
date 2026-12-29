@@ -22,7 +22,6 @@ import monitorWeb3 from './util/web3/monitorWeb3'
 Vue.config.devtools = true
 Vue.config.productionTip = false
 
-/* eslint-disable no-new */
 
 new Vue({
   el: '#app',
