@@ -16,7 +16,8 @@
     "compile:contracts": "truffle compile --config build/truffle.compile.js",
     "prebuild": "npm run compile:contracts",
     "predev": "npm run compile:contracts",
-    "prerelayer": "npm run compile:contracts"
+    "prerelayer": "npm run compile:contracts",
+    "test:truffle-db": "node --test compat/truffle.test.cjs"
   },
   "dependencies": {
     "@portis/web3": "^4.0.7",
@@ -65,7 +66,9 @@
     "webpack": "^5.114.5",
     "webpack-bundle-analyzer": "^5.4.3",
     "webpack-cli": "^8.0.0",
-    "webpack-dev-server": "^6.4.1"
+    "webpack-dev-server": "^6.4.1",
+    "apollo-server": "file:./compat/apollo",
+    "graphql": "file:./compat/execute"
   },
   "engines": {
     "node": ">=24"
@@ -137,11 +140,12 @@
     "**/domutils": "file:./compat/dom",
     "**/@graphql-tools/delegate": "12.3.6",
     "**/@graphql-tools/schema": "10.1.5",
-    "**/@graphql-tools/mock": "9.1.18",
     "**/@truffle/db/pouchdb": "9.0.0",
     "**/@truffle/db/pouchdb-find": "9.0.0",
     "**/@truffle/db/pouchdb-adapter-memory": "9.0.0",
-    "**/pouchdb/level": "7.0.1"
+    "**/pouchdb/level": "7.0.1",
+    "**/graphql": "file:./compat/execute",
+    "**/apollo-server": "file:./compat/apollo"
   },
   "overrides": {
     "ethereumjs-abi": "0.6.8",
@@ -215,7 +219,6 @@
     "domutils": "$domutils",
     "@graphql-tools/delegate": "12.3.6",
     "@graphql-tools/schema": "10.1.5",
-    "@graphql-tools/mock": "9.1.18",
     "@truffle/db": {
       "pouchdb": {
         ".": "9.0.0",
@@ -223,6 +226,8 @@
       },
       "pouchdb-find": "9.0.0",
       "pouchdb-adapter-memory": "9.0.0"
-    }
+    },
+    "apollo-server": "$apollo-server",
+    "graphql": "$graphql"
   }
 }
