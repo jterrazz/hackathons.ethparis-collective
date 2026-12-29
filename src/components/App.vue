@@ -1,5 +1,5 @@
 <template>
-  <div id="app" class="d-flex">
+  <div class="d-flex h-100">
     <div class="left-bar d-flex flex-column align-items-center p-3">
       <img src="@/assets/logo.svg" width="100%" alt="">
 
@@ -40,6 +40,7 @@ import { mapState } from "vuex";
 
 export default {
   name: 'App',
+  emits: ['log-user-in', 'log-user-out'],
   computed: {
     ...mapState({path: state => state.currentRoute.path})
   },
@@ -166,6 +167,11 @@ export default {
     height: 100vh;
     padding-left: 64px;
   }
+  /* Keep the fixed desktop layout when Bootstrap 5 scales headings on narrow screens. */
+  #app h1 { font-size: 2.5rem; }
+  #app h2 { font-size: 2rem; }
+  .category h4 { font-size: 1.5rem; }
+
   .router-view {
     flex: 1;
   }

@@ -1,33 +1,17 @@
-import Vue from 'vue'
+import { createApp, h } from 'vue'
+import vueAwesomeCountdown from 'vue-awesome-countdown'
 import App from './components/App.vue'
 import router from './router'
 import store from './store'
-import Toasted from 'vue-toasted';
-
-Vue.use(Toasted)
-import BootstrapVue from 'bootstrap-vue'
-import vueAwesomeCountdown from 'vue-awesome-countdown'
-
-Vue.use(vueAwesomeCountdown, 'vac')
-
-Vue.use(BootstrapVue)
 import 'bootstrap/dist/css/bootstrap.css'
-import 'bootstrap-vue/dist/bootstrap-vue.css'
+import 'vue3-toastify/dist/index.css'
 
 import { mapState, mapActions } from 'vuex'
 import { ACTION_TYPES } from './util/constants'
 // import UserManager from './js/UserManager'
 import monitorWeb3 from './util/web3/monitorWeb3'
 
-Vue.config.devtools = true
-Vue.config.productionTip = false
-
-
-new Vue({
-  el: '#app',
-  router,
-  store,
-  components: { App },
+const app = createApp({
   data: function () {
     return {
       managers: {
@@ -233,5 +217,18 @@ new Vue({
         })
     }
   },
-  template: '<App :is-d-app-ready="isDAppReady" :current-view="currentView" :is-valid-user-but="isValidUserBut" @log-user-in="logUserIn" @log-user-out="logUserOut" />'
+  render () {
+    return h(App, {
+      isDAppReady: this.isDAppReady,
+      currentView: this.currentView,
+      isValidUserBut: this.isValidUserBut,
+      onLogUserIn: this.logUserIn,
+      onLogUserOut: this.logUserOut
+    })
+  }
 })
+
+app.use(vueAwesomeCountdown, 'vac')
+app.use(store)
+app.use(router)
+router.isReady().then(() => app.mount('#app'))

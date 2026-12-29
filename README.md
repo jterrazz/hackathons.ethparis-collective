@@ -11,6 +11,11 @@ npm 11.21.3 rewrites the Yarn locks. For a Yarn install, start from the
 tracked locks and run `yarn install --frozen-lockfile --ignore-scripts`
 in both this directory and `relayer`.
 
+The dashboard uses Vue 3, Vue Router in hash mode, Vuex 4 and Bootstrap 5.
+Keep the `/#/projects` and `/#/new-project` links working. Playwright checks
+the active and finished countdowns, both links and browser history without
+an injected wallet. Both install roots use UUID 14 with Node.js 24.
+
 The local `compat/decode-uri` adapters let CommonJS callers use the default
 export of [decode-uri-component 0.5.1](https://github.com/advisories/GHSA-qr28-fpjm-wq7f).
 The registry supplies the decoder. Each install root that needs the adapter
