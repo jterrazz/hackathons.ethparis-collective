@@ -133,8 +133,8 @@
     "ganache": "npm:@ganache/core@0.10.2",
     "**/decode-uri-component": "file:./compat/decode-uri",
     "**/domutils": "file:./compat/dom",
-    "**/@graphql-tools/delegate": "12.3.6",
-    "**/@graphql-tools/schema": "10.1.5",
+    "**/@graphql-tools/delegate": "14.0.9",
+    "**/@graphql-tools/schema": "11.0.12",
     "**/@truffle/db/pouchdb": "9.0.0",
     "**/@truffle/db/pouchdb-find": "9.0.0",
     "**/@truffle/db/pouchdb-adapter-memory": "9.0.0",
@@ -210,8 +210,8 @@
     },
     "decode-uri-component": "$decode-uri-component",
     "domutils": "$domutils",
-    "@graphql-tools/delegate": "12.3.6",
-    "@graphql-tools/schema": "10.1.5",
+    "@graphql-tools/delegate": "14.0.9",
+    "@graphql-tools/schema": "11.0.12",
     "@truffle/db": {
       "pouchdb": {
         ".": "9.0.0",
