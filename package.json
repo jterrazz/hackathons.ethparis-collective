@@ -55,7 +55,7 @@
     "postcss-loader": "^8.2.2",
     "sass": "^2.3.0",
     "sass-loader": "^17.2.0",
-    "solc": "0.5.2",
+    "solc": "0.5.17",
     "truffle": "^5.11.5",
     "vue-eslint-parser": "^10.5.1",
     "vue-loader": "^17.4.2",

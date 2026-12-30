@@ -55,8 +55,10 @@ npm --prefix relayer test
 npm test
 ```
 
-The browser build compiles the contracts with the locked Solidity 0.5.2
-compiler and a separate configuration that loads no network providers.
+The browser build compiles the original contracts offline with Solidity
+0.5.17. Its separate configuration keeps the Byzantium instruction set
+and 200 optimizer runs used by 0.5.2. The compiler changes the bytecode.
+The historical deployment configuration still specifies 0.5.2.
 Playwright renders the footer and navigates the built app with external
 requests blocked. A compatibility test checks project identifiers against
 the original client. The relayer check parses the source without starting it.
