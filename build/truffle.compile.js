@@ -3,7 +3,7 @@ module.exports = {
   compilers: {
     solc: {
       version: require.resolve('solc/soljson.js'),
-      settings: { optimizer: { enabled: true, runs: 200 } }
+      settings: { evmVersion: 'byzantium', optimizer: { enabled: true, runs: 200 } }
     }
   }
 }
